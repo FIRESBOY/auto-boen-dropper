@@ -1,1 +1,0 @@
-{"required":true,"package":"dev.autodrop.mixin","compatibilityLevel":"JAVA_21","client":["ClickMixin"],"injectors":{"defaultRequire":1}}
