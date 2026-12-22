@@ -7,6 +7,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 25}
-      - run: chmod +x gradlew && ./gradlew build
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: 9.9.4}
+      - name: Find project and build
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -qo "$z"; done
+          file=$(find . -name build.gradle | head -1)
+          if [ -z "$file" ]; then echo "build.gradle is not uploaded"; find . -not -path './.git/*'; exit 1; fi
+          cd "$(dirname "$file")"
+          if [ ! -d src/main/java ]; then echo "src folder is missing"; ls -R; exit 1; fi
+          gradle build
       - uses: actions/upload-artifact@v4
-        with: {name: autodrop-bone-jar, path: build/libs/*.jar}
+        with: {name: autodrop-bone-jar, path: '**/build/libs/*.jar'}
+ 
